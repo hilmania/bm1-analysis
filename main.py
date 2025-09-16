@@ -1,5 +1,8 @@
 """
-Main Execution Script for Epileptic Seizure Prediction
+Main Execution Script for Preictal State Prediction
+====================================================
+
+This script demonstrates the complete workflow for preictal state prediction:ain Execution Script for Epileptic Seizure Prediction
 =======================================================
 
 This script demonstrates the complete workflow for epileptic seizure prediction:
@@ -28,7 +31,7 @@ import seaborn as sns
 
 # Import our modules
 from data_loader import SeizureDataLoader
-from data_analysis import SeizureDataAnalyzer, plot_signal_samples, plot_frequency_analysis, plot_correlation_matrix
+from data_analysis import PreictalDataAnalyzer, plot_signal_samples, plot_frequency_analysis, plot_correlation_matrix
 from data_preprocessing import EEGPreprocessor, create_default_preprocessing_config
 from config import (
     DATA_CONFIG, DATASET_PROPERTIES, PREPROCESSING_CONFIG, 
@@ -92,10 +95,10 @@ def load_and_validate_data(data_loader):
             print(f"\n{split.upper()} SET:")
             print(f"  📈 Samples: {info['n_samples']:,}")
             print(f"  📐 Shape: {info['signal_shape']}")
-            print(f"  ⚡ Seizure samples: {info['label_distribution']['seizure']:,}")
-            print(f"  🔄 Non-seizure samples: {info['label_distribution']['non_seizure']:,}")
-            seizure_pct = (info['label_distribution']['seizure'] / info['n_samples']) * 100
-            print(f"  📊 Class balance: {seizure_pct:.1f}% seizure")
+            print(f"  ⚡ Preictal samples: {info['label_distribution']['preictal']:,}")
+            print(f"  🔄 Normal samples: {info['label_distribution']['normal']:,}")
+            preictal_pct = (info['label_distribution']['preictal'] / info['n_samples']) * 100
+            print(f"  📊 Class balance: {preictal_pct:.1f}% preictal")
         else:
             print(f"\n{split.upper()} SET: ❌ {info['error']}")
     
@@ -108,7 +111,7 @@ def perform_data_analysis(data_loader, save_plots=True):
     logger.info("🔬 Performing comprehensive data analysis...")
     
     # Initialize analyzer
-    analyzer = SeizureDataAnalyzer(data_loader)
+    analyzer = PreictalDataAnalyzer(data_loader)
     
     print("\n" + "="*60)
     print("🔬 DATA ANALYSIS RESULTS")
@@ -150,7 +153,7 @@ def perform_data_analysis(data_loader, save_plots=True):
     
     for split, info in distribution.items():
         if 'error' not in info:
-            print(f"   {split}: {info['seizure_percentage']:.1f}% seizure, Balance ratio: {info['balance_ratio']:.2f}")
+            print(f"   {split}: {info['preictal_percentage']:.1f}% preictal, Balance ratio: {info['balance_ratio']:.2f}")
     
     # 4. Frequency domain analysis
     print("\n4️⃣ Frequency Domain Analysis:")
@@ -454,7 +457,7 @@ def save_results(analysis_results, preprocessing_results):
 
 def main():
     """Main execution function."""
-    parser = argparse.ArgumentParser(description="Epileptic Seizure Prediction - Data Processing Pipeline")
+    parser = argparse.ArgumentParser(description="Preictal State Prediction - Data Processing Pipeline")
     parser.add_argument('--analysis-only', action='store_true', help='Run only data analysis')
     parser.add_argument('--preprocessing-only', action='store_true', help='Run only preprocessing')
     parser.add_argument('--config-file', type=str, help='Path to custom configuration file')
@@ -468,7 +471,7 @@ def main():
     try:
         # Print banner
         print("🧠 " + "="*58 + " 🧠")
-        print("    EPILEPTIC SEIZURE PREDICTION - DATA PIPELINE")
+        print("    PREICTAL STATE PREDICTION - DATA PIPELINE")
         print("🧠 " + "="*58 + " 🧠")
         
         # Validate configuration

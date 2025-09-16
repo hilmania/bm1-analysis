@@ -1,5 +1,5 @@
 """
-Configuration File for Epileptic Seizure Prediction System
+Configuration File for Preictal State Prediction System
 ===========================================================
 
 This file contains all configuration parameters for data loading,
@@ -179,7 +179,7 @@ LOGGING_CONFIG = {
     'level': 'INFO',
     'format': '%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     'log_to_file': True,
-    'log_filename': 'seizure_prediction.log'
+    'log_filename': 'preictal_prediction.log'
 }
 
 # =============================================================================
@@ -253,7 +253,7 @@ def validate_config():
 def print_config_summary():
     """Print a summary of the current configuration."""
     print("=" * 60)
-    print("EPILEPTIC SEIZURE PREDICTION - CONFIGURATION SUMMARY")
+    print("PREICTAL STATE PREDICTION - CONFIGURATION SUMMARY")
     print("=" * 60)
     
     print(f"\n📁 Dataset:")

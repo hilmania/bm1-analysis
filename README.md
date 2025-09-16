@@ -1,6 +1,6 @@
-# Epileptic Seizure Prediction - Data Processing Pipeline
+# Preictal State Prediction - Data Processing Pipeline
 
-Sistem prediksi epileptic seizure menggunakan dataset MLS-Pred-BM1 dengan teknik pemrosesan sinyal EEG yang komprehensif.
+Sistem prediksi preictal state menggunakan dataset MLS-Pred-BM1 dengan teknik pemrosesan sinyal EEG yang komprehensif.
 
 ## 🧠 Deskripsi Proyek
 
@@ -15,7 +15,7 @@ Proyek ini menyediakan pipeline lengkap untuk analisis dan preprocessing data EE
 
 Dataset MLS-Pred-BM1 berisi:
 - **Sinyal EEG**: 20 channel, 1280 time points (5 detik pada 256Hz)
-- **Label**: Klasifikasi biner (0: non-seizure, 1: seizure)
+- **Label**: Klasifikasi biner (0: normal, 1: preictal)
 - **Format**: HDF5 untuk sinyal, CSV untuk label
 - **Splits**: Train, Validation, Test
 
@@ -39,7 +39,7 @@ datasets/MLS-Pred-BM1/
 ### Setup Environment
 ```bash
 # Clone atau download project
-cd seizure-prediction
+cd preictal-prediction
 
 # Buat virtual environment
 python -m venv .venv
@@ -88,10 +88,10 @@ info = loader.get_data_info()
 
 #### 2. Data Analysis
 ```python
-from data_analysis import SeizureDataAnalyzer
+from data_analysis import PreictalDataAnalyzer
 
-# Initialize analyzer
-analyzer = SeizureDataAnalyzer(loader)
+# Inisialisasi analyzer
+analyzer = PreictalDataAnalyzer(loader)
 
 # Basic statistics
 stats = analyzer.basic_statistics('train')
@@ -250,12 +250,12 @@ Pipeline menghasilkan:
 - `figures/correlation_matrix.png`: Heatmap korelasi channel
 
 ### 4. Logs
-- `logs/seizure_prediction.log`: Log detail eksekusi
+- `logs/preictal_prediction.log`: Log detail eksekusi
 
 ## 📁 Struktur Project
 
 ```
-seizure-prediction/
+preictal-prediction/
 ├── main.py                 # Main execution script
 ├── config.py              # Configuration file
 ├── data_loader.py         # Data loading utilities
@@ -294,10 +294,10 @@ processed_signals = pipeline(signals)
 
 ### Custom Analysis
 ```python
-from data_analysis import SeizureDataAnalyzer
+from data_analysis import PreictalDataAnalyzer
 
 # Initialize with custom parameters
-analyzer = SeizureDataAnalyzer(loader)
+analyzer = PreictalDataAnalyzer(loader)
 
 # Custom frequency analysis
 custom_bands = {

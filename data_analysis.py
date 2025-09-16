@@ -1,5 +1,5 @@
 """
-Data Analysis Module for Epileptic Seizure Prediction
+Data Analysis Module for Preictal State Prediction
 ======================================================
 
 This module provides comprehensive analysis functions for EEG signal data
@@ -24,9 +24,9 @@ from data_loader import SeizureDataLoader
 logger = logging.getLogger(__name__)
 
 
-class SeizureDataAnalyzer:
+class PreictalDataAnalyzer:
     """
-    Comprehensive analyzer for epileptic seizure prediction data.
+    Data analysis class for preictal state prediction from EEG signals.
     """
     
     def __init__(self, data_loader: SeizureDataLoader):
@@ -64,8 +64,8 @@ class SeizureDataAnalyzer:
         stats_dict = {
             'data_shape': signals.shape,
             'label_distribution': {
-                'seizure': int(np.sum(labels == 1)),
-                'non_seizure': int(np.sum(labels == 0)),
+                'preictal': int(np.sum(labels == 1)),
+                'normal': int(np.sum(labels == 0)),
                 'total': len(labels)
             },
             'signal_statistics': {
@@ -90,7 +90,7 @@ class SeizureDataAnalyzer:
         
         # Class-specific statistics
         for class_label in [0, 1]:
-            class_name = 'seizure' if class_label == 1 else 'non_seizure'
+            class_name = 'preictal' if class_label == 1 else 'normal'
             class_signals = signals[labels == class_label]
             
             stats_dict['class_specific_stats'][class_name] = {
@@ -169,9 +169,9 @@ class SeizureDataAnalyzer:
                 
                 distribution[split] = {
                     'total_samples': len(labels),
-                    'seizure_samples': int(np.sum(labels == 1)),
-                    'non_seizure_samples': int(np.sum(labels == 0)),
-                    'seizure_percentage': float(np.mean(labels == 1) * 100),
+                    'preictal_samples': int(np.sum(labels == 1)),
+                    'normal_samples': int(np.sum(labels == 0)),
+                    'preictal_percentage': float(np.mean(labels == 1) * 100),
                     'balance_ratio': float(np.sum(labels == 1) / np.sum(labels == 0))
                 }
             except Exception as e:
@@ -210,7 +210,7 @@ class SeizureDataAnalyzer:
         }
         
         for class_label in [0, 1]:
-            class_name = 'seizure' if class_label == 1 else 'non_seizure'
+            class_name = 'preictal' if class_label == 1 else 'normal'
             class_signals = signals[labels == class_label]
             
             if len(class_signals) == 0:
@@ -336,7 +336,7 @@ def plot_signal_samples(data_loader: SeizureDataLoader, split: str = "train",
             axes[i].plot(time_axis, signals[i, :, channel_idx] + j*100, 
                         label=channel_names[channel_idx], alpha=0.8)
         
-        axes[i].set_title(f"Sample {i+1} - {'Seizure' if labels[i] == 1 else 'Non-seizure'}")
+        axes[i].set_title(f"Sample {i+1} - {'Preictal' if labels[i] == 1 else 'Normal'}")
         axes[i].set_xlabel("Time (seconds)")
         axes[i].set_ylabel("Amplitude (μV)")
         axes[i].legend(loc='right')
@@ -363,16 +363,16 @@ def plot_frequency_analysis(frequency_results: Dict[str, any], save_path: Option
     bands = list(frequency_results['bands'].keys())
     
     # Prepare data for plotting
-    seizure_means = [band_power_data.get('seizure', {}).get(band, {}).get('mean', 0) for band in bands]
-    non_seizure_means = [band_power_data.get('non_seizure', {}).get(band, {}).get('mean', 0) for band in bands]
+    preictal_means = [band_power_data.get('preictal', {}).get(band, {}).get('mean', 0) for band in bands]
+    normal_means = [band_power_data.get('normal', {}).get(band, {}).get('mean', 0) for band in bands]
     
     x = np.arange(len(bands))
     width = 0.35
     
     fig, ax = plt.subplots(figsize=(10, 6))
     
-    ax.bar(x - width/2, seizure_means, width, label='Seizure', alpha=0.8)
-    ax.bar(x + width/2, non_seizure_means, width, label='Non-seizure', alpha=0.8)
+    ax.bar(x - width/2, preictal_means, width, label='Preictal', alpha=0.8)
+    ax.bar(x + width/2, normal_means, width, label='Normal', alpha=0.8)
     
     ax.set_xlabel('Frequency Bands')
     ax.set_ylabel('Average Power')
@@ -431,7 +431,7 @@ if __name__ == "__main__":
     
     # Initialize loader and analyzer
     loader = SeizureDataLoader(data_dir)
-    analyzer = SeizureDataAnalyzer(loader)
+    analyzer = PreictalDataAnalyzer(loader)
     
     print("Running comprehensive EEG data analysis...")
     print("=" * 60)
@@ -448,7 +448,7 @@ if __name__ == "__main__":
     distribution = analyzer.class_distribution_analysis()
     for split, info in distribution.items():
         if 'error' not in info:
-            print(f"   - {split}: {info['seizure_percentage']:.1f}% seizure samples")
+            print(f"   - {split}: {info['preictal_percentage']:.1f}% preictal samples")
     
     # Signal quality
     print("\n3. Signal Quality Analysis:")

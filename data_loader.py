@@ -1,13 +1,13 @@
 """
-Data Loader Module for Epileptic Seizure Prediction
+Data Loader Module for Preictal State Prediction
 ====================================================
 
 This module provides functions to load and handle the MLS-Pred-BM1 dataset
-for epileptic seizure prediction tasks.
+for preictal state prediction tasks.
 
 Dataset Structure:
 - EEG signals: 20 channels, 1280 time points (5 seconds at 256Hz)
-- Labels: Binary classification (0: non-seizure, 1: seizure)
+- Labels: Binary classification (0: normal, 1: preictal)
 - Format: HDF5 for signals, CSV for labels
 """
 
@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 class SeizureDataLoader:
     """
-    Data loader class for the MLS-Pred-BM1 epileptic seizure prediction dataset.
+    Data loader class for the MLS-Pred-BM1 preictal state prediction dataset.
     """
     
     def __init__(self, data_dir: str):
@@ -155,8 +155,8 @@ class SeizureDataLoader:
                     'n_samples': len(signals),
                     'signal_shape': signals.shape,
                     'label_distribution': {
-                        'seizure': int(np.sum(labels == 1)),
-                        'non_seizure': int(np.sum(labels == 0))
+                        'preictal': int(np.sum(labels == 1)),
+                        'normal': int(np.sum(labels == 0))
                     }
                 }
             except Exception as e:
@@ -194,7 +194,7 @@ class SeizureDataLoader:
 
 def load_seizure_data(data_dir: str, split: str = "train") -> Tuple[np.ndarray, np.ndarray]:
     """
-    Convenience function to load seizure prediction data.
+    Convenience function to load preictal state prediction data.
     
     Args:
         data_dir (str): Path to the dataset directory

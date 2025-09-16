@@ -1,5 +1,5 @@
 """
-Data Preprocessing Module for Epileptic Seizure Prediction
+Data Preprocessing Module for Preictal State Prediction
 ===========================================================
 
 This module provides comprehensive preprocessing functions for EEG signals
@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 class EEGPreprocessor:
     """
-    Comprehensive EEG signal preprocessor for seizure prediction.
+    Comprehensive EEG signal preprocessor for preictal state prediction.
     """
     
     def __init__(self, sampling_rate: int = 256):
