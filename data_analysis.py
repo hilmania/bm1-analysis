@@ -474,3 +474,49 @@ if __name__ == "__main__":
     
     print("\n" + "=" * 60)
     print("Analysis complete!")
+
+
+def plot_feature_scatter(features: np.ndarray, labels: np.ndarray, save_path: Optional[str] = None):
+    """
+    Plot a scatter plot of extracted features using PCA.
+
+    Args:
+        features (np.ndarray): Extracted features (n_samples, n_features)
+        labels (np.ndarray): Corresponding labels (n_samples,)
+        save_path (str, optional): Path to save the plot
+    """
+    logger.info("Generating feature scatter plot...")
+
+    # Reduce dimensionality to 2 using PCA
+    pca = PCA(n_components=2)
+    features_2d = pca.fit_transform(features)
+
+    # Create a DataFrame for plotting
+    df = pd.DataFrame({
+        'PCA1': features_2d[:, 0],
+        'PCA2': features_2d[:, 1],
+        'label': ['Preictal' if l == 1 else 'Normal' for l in labels]
+    })
+
+    plt.figure(figsize=(10, 8))
+    sns.scatterplot(
+        x='PCA1',
+        y='PCA2',
+        hue='label',
+        data=df,
+        palette={'Normal': 'blue', 'Preictal': 'red'},
+        alpha=0.7,
+        s=50
+    )
+
+    plt.title('Scatter Plot of Extracted Features (PCA)')
+    plt.xlabel('Principal Component 1')
+    plt.ylabel('Principal Component 2')
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+
+    if save_path:
+        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+        logger.info(f"Feature scatter plot saved to {save_path}")
+
+    plt.show()

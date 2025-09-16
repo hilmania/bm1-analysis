@@ -122,6 +122,7 @@ ANALYSIS_CONFIG = {
     'plot_frequency_analysis': True,
     'plot_correlation_matrix': True,
     'plot_class_distribution': True,
+    'plot_feature_scatter': True,
     'save_plots': True,
     
     # Random seed for reproducibility

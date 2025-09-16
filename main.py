@@ -31,7 +31,7 @@ import seaborn as sns
 
 # Import our modules
 from data_loader import SeizureDataLoader
-from data_analysis import PreictalDataAnalyzer, plot_signal_samples, plot_frequency_analysis, plot_correlation_matrix
+from data_analysis import PreictalDataAnalyzer, plot_signal_samples, plot_frequency_analysis, plot_correlation_matrix, plot_feature_scatter
 from data_preprocessing import EEGPreprocessor, create_default_preprocessing_config
 from config import (
     DATA_CONFIG, DATASET_PROPERTIES, PREPROCESSING_CONFIG, 
@@ -508,6 +508,21 @@ def main():
             preprocessing_results = perform_preprocessing(data_loader)
             preprocessing_time = time.time() - start_time
             logger.info(f"⏱️ Preprocessing completed in {preprocessing_time:.2f} seconds")
+
+            # Plot feature scatter if features were extracted
+            if not args.no_plots and ANALYSIS_CONFIG['plot_feature_scatter'] and preprocessing_results and 'features' in preprocessing_results:
+                logger.info("📊 Generating feature scatter plot...")
+                figures_dir = Path(DATA_CONFIG['figures_dir'])
+                figures_dir.mkdir(exist_ok=True)
+                try:
+                    plot_feature_scatter(
+                        features=preprocessing_results['features'],
+                        labels=preprocessing_results['labels'],
+                        save_path=figures_dir / 'feature_scatter.png'
+                    )
+                    logger.info(f"📊 Feature scatter plot saved to {figures_dir}")
+                except Exception as e:
+                    logger.warning(f"Could not generate feature scatter plot: {str(e)}")
         
         # Save results
         if analysis_results and preprocessing_results:
